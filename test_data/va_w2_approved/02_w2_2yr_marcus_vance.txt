@@ -1,0 +1,14 @@
+ClearToClose Guard synthetic borrower record - demonstration only
+Document Type: W-2 Forms (Two-Year History)
+Borrower Name: Marcus Vance
+Employer: Evergreen Public Utilities
+Tax Year: 2025
+Wages, Tips, Other Compensation: $99,600.00
+Federal Income Tax Withheld: $11,952.00
+Tax Year: 2026
+Wages, Tips, Other Compensation: $102,000.00
+Federal Income Tax Withheld: $12,240.00
+Monthly Qualifying Income: $8,500.00
+Employment Verification: Active, full-time
+Property Purchase Price: $475,000.00
+Requested Loan Amount: $475,000.00

@@ -158,7 +158,10 @@ deployments and should not be deleted as part of this demo cleanup.
 
 ## Architecture and limitations
 
-See [SPEC.md](./SPEC.md) for rule semantics, data flow, and safeguards. This
-prototype uses hard-coded sample data from the UI; it is not a production
-underwriting system, decision engine, compliance determination, or borrower
-communication service.
+See [ARCHITECTURE.md](./ARCHITECTURE.md) for component diagrams, runtime
+topologies, API flow, and the policy-lock boundary. See [SPEC.md](./SPEC.md)
+for rule semantics, data flow, and safeguards.
+
+This prototype uses synthetic and hard-coded sample data from the UI; it is not
+a production underwriting system, decision engine, compliance determination, or
+borrower communication service.

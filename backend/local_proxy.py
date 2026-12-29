@@ -12,9 +12,14 @@ from fastapi import FastAPI, HTTPException, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ValidationError
 from pypdf import PdfReader
+from pypdf.errors import PdfReadError
 
 from agent import UnderwritingTriageResponse, invoke
-from document_agent import ExtractedLoanPackage, parse_attached_documents
+from document_agent import (
+    ExtractedLoanPackage,
+    parse_attached_documents,
+    validate_single_document,
+)
 from policy_engine import (
     LoanApplication,
     evaluate_underwriting_policy,
@@ -35,11 +40,21 @@ BEDROCK_MODEL_ID = os.getenv(
     "BEDROCK_MODEL_ID",
     "us.amazon.nova-pro-v1:0",
 )
+ALLOWED_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv(
+        "CORS_ALLOWED_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173",
+    ).split(",")
+    if origin.strip()
+]
+MAX_UPLOAD_BYTES = 10 * 1024 * 1024
+SUPPORTED_TEXT_EXTENSIONS = {".pdf", ".txt", ".csv"}
 
 app = FastAPI(title="ClearToClose Guard API", version="0.1.0")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -68,22 +83,47 @@ def checklist(loan_product: str = "CONVENTIONAL", income_type: str = "W2_SALARIE
     }
 
 
+class ValidateDocumentRequest(BaseModel):
+    filename: str
+    content: str
+    expected_doc_type: str | None = None
+    loan_product: str = "CONVENTIONAL"
+    income_type: str = "W2_SALARIED"
+
+
+@app.post("/api/validate-document")
+def validate_document(request: ValidateDocumentRequest) -> dict[str, Any]:
+    try:
+        get_required_documents(request.loan_product, request.income_type)
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
+    return validate_single_document(
+        request.filename,
+        request.content,
+        request.expected_doc_type,
+        request.loan_product,
+        request.income_type,
+    )
+
+
 @app.post("/api/extract-text")
 async def extract_text(file: UploadFile = File(...)) -> dict[str, str]:
     filename = file.filename or "attached-document"
     suffix = os.path.splitext(filename.lower())[1]
-    if suffix not in {".pdf", ".txt", ".csv"}:
+    if suffix not in SUPPORTED_TEXT_EXTENSIONS:
         raise HTTPException(status_code=422, detail="Only .pdf, .txt, and .csv files are supported.")
 
     data = await file.read()
     if not data:
         raise HTTPException(status_code=422, detail="The uploaded file is empty.")
+    if len(data) > MAX_UPLOAD_BYTES:
+        raise HTTPException(status_code=413, detail="The uploaded file exceeds the 10 MB limit.")
 
     if suffix == ".pdf":
         try:
             reader = PdfReader(io.BytesIO(data))
             content = "\n".join(page.extract_text() or "" for page in reader.pages)
-        except Exception as error:
+        except (PdfReadError, ValueError) as error:
             raise HTTPException(status_code=422, detail=f"Could not read PDF: {error}") from error
     else:
         try:
@@ -129,7 +169,10 @@ def _invoke_agentcore(application: LoanApplication) -> UnderwritingTriageRespons
         raise HTTPException(status_code=502, detail="AgentCore Runtime returned no response body.")
 
     try:
-        payload = json.loads(body.read())
+        raw_body = body.read() if hasattr(body, "read") else body
+        if isinstance(raw_body, bytes):
+            raw_body = raw_body.decode("utf-8")
+        payload = json.loads(raw_body)
         return UnderwritingTriageResponse.model_validate(payload)
     except (json.JSONDecodeError, ValidationError, UnicodeDecodeError) as error:
         raise HTTPException(

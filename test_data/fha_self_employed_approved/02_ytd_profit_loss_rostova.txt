@@ -1,0 +1,13 @@
+ClearToClose Guard synthetic borrower record - demonstration only
+Document Type: Year-to-Date Profit and Loss Statement
+Borrower Name: Elena Rostova
+Business Name: Rostova Design Studio LLC
+Reporting Period: January 1, 2026 through November 30, 2026
+Gross Revenue YTD: $231,000.00
+Cost of Goods and Contract Labor YTD: $68,500.00
+Operating Expenses YTD: $58,500.00
+YTD Net Profit: $104,000.00
+Monthly Qualifying Income: $12,000.00
+Prepared by: Elena Rostova, owner
+Property Purchase Price: $650,000.00
+Requested Loan Amount: $627,250.00

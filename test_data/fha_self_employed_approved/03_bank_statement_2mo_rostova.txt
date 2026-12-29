@@ -1,0 +1,18 @@
+ClearToClose Guard synthetic borrower record - demonstration only
+Document Type: Bank Statements (Two Months)
+Borrower Name: Elena Rostova
+Financial Institution: Pacific Northwest Credit Union
+Account Type: Business checking ending 3380
+Statement Period: October 1, 2026 through November 30, 2026
+Opening Balance: $101,200.00
+10/05/2026 Client invoice payment Cedar & Pine $18,400.00 Balance $119,600.00
+10/15/2026 Payroll and contractor payments $8,950.00 Balance $110,650.00
+10/28/2026 Client invoice payment Alder Market $22,600.00 Balance $133,250.00
+11/04/2026 Transfer to personal reserve account $12,000.00 Balance $121,250.00
+11/12/2026 Client invoice payment Juniper House $16,800.00 Balance $138,050.00
+11/20/2026 Quarterly estimated taxes $7,500.00 Balance $130,550.00
+11/25/2026 Owner distribution $6,000.00 Balance $124,550.00
+Ending Balance: $124,550.00
+Liquid Reserves: 12 months
+Property Purchase Price: $650,000.00
+Requested Loan Amount: $627,250.00

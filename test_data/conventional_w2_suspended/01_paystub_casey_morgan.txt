@@ -1,0 +1,14 @@
+ClearToClose Guard synthetic borrower record - demonstration only
+Document Type: Recent Paystub (30 Days)
+Borrower Name: Casey Morgan
+Employer: Harborline Freight Services
+Employer Address: 1800 Port Way, Everett, WA 98201
+Pay Period: November 1, 2026 through November 15, 2026
+Pay Date: November 20, 2026
+Pay Frequency: Semi-Monthly
+Gross Pay This Period: $3,100.00
+Year-to-Date Gross Earnings: $74,400.00
+Monthly Gross Income: $6,200.00
+Employment Status: Full-time, active
+Property Purchase Price: $400,000.00
+Requested Loan Amount: $360,000.00

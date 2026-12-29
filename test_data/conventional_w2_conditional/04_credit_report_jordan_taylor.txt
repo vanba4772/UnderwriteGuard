@@ -1,0 +1,14 @@
+ClearToClose Guard synthetic borrower record - demonstration only
+Document Type: Tri-Merge Credit Report Summary
+Borrower Name: Jordan Taylor
+Report Date: November 28, 2026
+FICO Score: 760
+Proposed Housing Payment (PITI): $2,650.00
+Other Monthly Debts: $1,350.00
+Revolving Visa ending 9941: balance $2,400.00, monthly payment $75.00
+Auto loan ending 7712: balance $19,800.00, monthly payment $425.00
+Student loan account ending 2160: balance $31,500.00, monthly payment $850.00
+Total Monthly Liabilities: $1,350.00
+Property Purchase Price: $475,000.00
+Requested Loan Amount: $380,000.00
+Loan-to-Value at requested amount: 80.00%

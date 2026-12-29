@@ -1,0 +1,14 @@
+ClearToClose Guard synthetic borrower record - demonstration only
+Document Type: W-2 Forms (Two-Year History)
+Borrower Name: Casey Morgan
+Employer: Harborline Freight Services
+Tax Year: 2025
+Wages, Tips, Other Compensation: $72,600.00
+Federal Income Tax Withheld: $8,712.00
+Tax Year: 2026
+Wages, Tips, Other Compensation: $74,400.00
+Federal Income Tax Withheld: $8,928.00
+Monthly Qualifying Income: $6,200.00
+Employment Verification: Active full-time employment
+Property Purchase Price: $400,000.00
+Requested Loan Amount: $360,000.00

@@ -1,0 +1,19 @@
+ClearToClose Guard synthetic borrower record - demonstration only
+Document Type: Bank Statements (Two Months)
+Borrower Name: Jordan Taylor
+Financial Institution: Cascade Community Bank
+Account Type: Personal Checking ending 4812
+Statement Period: October 1, 2026 through November 30, 2026
+Opening Balance: $47,850.00
+10/02/2026 Payroll deposit Northstar Medical Systems $4,250.00 Balance $52,100.00
+10/16/2026 Payroll deposit Northstar Medical Systems $4,250.00 Balance $56,350.00
+10/30/2026 Payroll deposit Northstar Medical Systems $4,250.00 Balance $60,600.00
+11/13/2026 Payroll deposit Northstar Medical Systems $4,250.00 Balance $64,850.00
+11/18/2026 Zelle deposit $9,500.00 memo: repayment + car split Balance $74,350.00
+11/20/2026 Mortgage payment $2,650.00 Balance $71,700.00
+11/24/2026 Utilities and insurance $1,125.00 Balance $70,575.00
+11/27/2026 Grocery and household purchases $1,135.00 Balance $69,440.00
+Ending Balance: $69,440.00
+Liquid Reserves: 8 months
+Property Purchase Price: $475,000.00
+Requested Loan Amount: $380,000.00

@@ -1,0 +1,17 @@
+ClearToClose Guard synthetic borrower record - demonstration only
+Document Type: Bank Statements (Two Months)
+Borrower Name: Marcus Vance
+Financial Institution: Sound Veterans Credit Union
+Account Type: Personal checking ending 6239
+Statement Period: October 1, 2026 through November 30, 2026
+Opening Balance: $28,400.00
+10/02/2026 Payroll deposit Evergreen Public Utilities $4,250.00 Balance $32,650.00
+10/16/2026 Payroll deposit Evergreen Public Utilities $4,250.00 Balance $36,900.00
+10/30/2026 Payroll deposit Evergreen Public Utilities $4,250.00 Balance $41,150.00
+11/13/2026 Payroll deposit Evergreen Public Utilities $4,250.00 Balance $45,400.00
+11/20/2026 Mortgage and utilities $3,850.00 Balance $41,550.00
+11/27/2026 Household purchases and fuel $1,100.00 Balance $40,450.00
+Ending Balance: $40,450.00
+Liquid Reserves: 8 months
+Property Purchase Price: $475,000.00
+Requested Loan Amount: $475,000.00

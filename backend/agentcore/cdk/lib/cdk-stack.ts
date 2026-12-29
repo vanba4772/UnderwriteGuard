@@ -24,14 +24,5 @@ export class AgentCoreStack extends Stack {
       this.application.runtime('agent').addEnvironmentVariable('BEDROCK_MODEL_ID', bedrockModelId);
     }
 
-    // Example: give a runtime a DynamoDB table.
-    //
-    // import * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
-    // const orders = new dynamodb.Table(this, 'Orders', {
-    //   partitionKey: { name: 'pk', type: dynamodb.AttributeType.STRING },
-    // });
-    // const checkout = this.application.runtime('checkout'); // or .harness('support')
-    // checkout.grantReadWrite(orders);
-    // checkout.addEnvironmentVariable('ORDERS_TABLE', orders.tableName);
   }
 }

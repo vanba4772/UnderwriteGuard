@@ -51,6 +51,28 @@ def test_local_mode_calls_strands_invoke(monkeypatch) -> None:
     assert response.json()["locked_disposition"] == "APPROVED"
 
 
+def test_validate_document_endpoint_returns_runtime_summary() -> None:
+    response = TestClient(local_proxy.app).post(
+        "/api/validate-document",
+        json={
+            "filename": "paystub_jordan.txt",
+            "content": (
+                "Recent Paystub (30 Days)\nBorrower Name: Jordan Taylor\n"
+                "Monthly Gross Income: $8,500.00\nYTD Gross Earnings: $51,000.00"
+            ),
+            "expected_doc_type": "PAYSTUBS_30D",
+            "loan_product": "CONVENTIONAL",
+            "income_type": "W2_SALARIED",
+        },
+    )
+
+    assert response.status_code == 200
+    result = response.json()
+    assert result["is_valid"] is True
+    assert result["matches_expected"] is True
+    assert result["key_fields"]["borrower_name"] == "Jordan Taylor"
+
+
 def test_agentcore_mode_uses_sigv4_boto_client(monkeypatch) -> None:
     expected = _response()
     captured: dict[str, object] = {}

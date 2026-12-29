@@ -1,0 +1,11 @@
+ClearToClose Guard synthetic borrower record - demonstration only
+Document Type: VA Certificate of Eligibility (COE) and DD-214
+Borrower Name: Marcus Vance
+Certificate of Eligibility Number: VA-SYNTHETIC-206184
+Entitlement Status: Active entitlement, full entitlement available
+Prior VA Loan Charged to Entitlement: No
+Funding Fee Exempt: Yes
+DD-214 Character of Service: Honorable
+Date of Separation: June 30, 2021
+Property Purchase Price: $475,000.00
+Requested Loan Amount: $475,000.00

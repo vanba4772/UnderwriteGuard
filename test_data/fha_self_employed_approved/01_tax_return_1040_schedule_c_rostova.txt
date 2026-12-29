@@ -1,0 +1,17 @@
+ClearToClose Guard synthetic borrower record - demonstration only
+Document Type: Personal Form 1040 Tax Returns and Schedule C (Two Years)
+Borrower Name: Elena Rostova
+Business Name: Rostova Design Studio LLC
+Business Address: 2118 NE Alberta Street, Portland, OR 97211
+Tax Year: 2024
+Form 1040 Adjusted Gross Income: $142,600.00
+Schedule C Gross Receipts: $220,000.00
+Schedule C Net Profit: $91,200.00
+Tax Year: 2025
+Form 1040 Adjusted Gross Income: $151,400.00
+Schedule C Gross Receipts: $238,000.00
+Schedule C Net Profit: $96,000.00
+Monthly Qualifying Income: $12,000.00
+Business Ownership: 100 percent, active since 2019
+Property Purchase Price: $650,000.00
+Requested Loan Amount: $627,250.00

@@ -1,0 +1,17 @@
+ClearToClose Guard synthetic borrower record - demonstration only
+Document Type: Bank Statements (Two Months)
+Borrower Name: Casey Morgan
+Financial Institution: North Sound Bank
+Account Type: Personal checking ending 8471
+Statement Period: October 1, 2026 through November 30, 2026
+Opening Balance: $12,800.00
+10/02/2026 Payroll deposit Harborline Freight Services $3,100.00 Balance $15,900.00
+10/16/2026 Payroll deposit Harborline Freight Services $3,100.00 Balance $19,000.00
+10/30/2026 Payroll deposit Harborline Freight Services $3,100.00 Balance $22,100.00
+11/13/2026 Payroll deposit Harborline Freight Services $3,100.00 Balance $25,200.00
+11/20/2026 Rent and utilities $2,050.00 Balance $23,150.00
+11/27/2026 Household expenses $1,300.00 Balance $21,850.00
+Ending Balance: $21,850.00
+Liquid Reserves: 2 months
+Property Purchase Price: $400,000.00
+Requested Loan Amount: $360,000.00

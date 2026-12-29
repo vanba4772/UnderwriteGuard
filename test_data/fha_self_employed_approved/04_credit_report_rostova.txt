@@ -1,0 +1,13 @@
+ClearToClose Guard synthetic borrower record - demonstration only
+Document Type: Tri-Merge Credit Report Summary
+Borrower Name: Elena Rostova
+Report Date: November 28, 2026
+FICO Score: 792
+Proposed Housing Payment (PITI): $3,100.00
+Other Monthly Debts: $600.00
+Auto lease ending 1140: monthly payment $390.00
+Revolving credit cards: combined monthly payment $210.00
+Total Monthly Liabilities: $600.00
+Property Purchase Price: $650,000.00
+Requested Loan Amount: $627,250.00
+FHA base loan-to-value: 96.50%, reflecting a 3.5% down payment

@@ -1,6 +1,5 @@
 """Stage 1 document parsing and extraction for the mortgage pipeline."""
 
-import os
 import re
 from datetime import date
 from typing import Any
@@ -20,6 +19,143 @@ class ExtractedLoanPackage(BaseModel):
 
 
 _MONEY = r"\$?\s*([0-9][0-9,]*(?:\.[0-9]{2})?)"
+_MONEY_WITH_CENTS = r"\$?((?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)\.[0-9]{2})"
+_DOCUMENT_TYPES = {
+    "PAYSTUBS_30D": (r"pay\s*stub|payroll statement|earnings statement",),
+    "W2_2YR": (r"\bw-?2\b|wage and tax statement",),
+    "TAX_RETURNS_1040_2YR": (r"\b1040\b|schedule c|tax return",),
+    "YTD_PNL": (r"profit\s+(?:and|&)\s+loss|\bp&l\b|income statement",),
+    "BANK_STATEMENTS_2MO": (r"bank statement|account statement|ending balance",),
+    "CREDIT_REPORT": (r"credit report|tri.merge|fico score|credit score",),
+    "VA_COE_DD214": (r"certificate of eligibility|\bcoe\b|dd.?214|entitlement status",),
+    "FHA_EARNEST_GIFT": (r"gift letter|gift funds|earnest money|donor verification",),
+}
+
+
+def _detect_document_type(filename: str, content: str) -> str | None:
+    searchable = f"{filename}\n{content}".lower()
+    for doc_type, patterns in _DOCUMENT_TYPES.items():
+        if any(re.search(pattern, searchable, re.IGNORECASE) for pattern in patterns):
+            return doc_type
+    return None
+
+
+def _field(pattern: str, content: str) -> str | None:
+    match = re.search(pattern, content, re.IGNORECASE | re.MULTILINE)
+    return " ".join(match.group(1).split()) if match else None
+
+
+def _document_key_fields(doc_type: str, content: str) -> dict[str, Any]:
+    fields: dict[str, Any] = {}
+    borrower = _field(r"^Borrower(?: Name)?:\s*(.+)$", content)
+    if borrower:
+        fields["borrower_name"] = borrower
+
+    if doc_type in {"PAYSTUBS_30D", "W2_2YR", "TAX_RETURNS_1040_2YR", "YTD_PNL"}:
+        monthly_income = _number(
+            r"(?:monthly\s+(?:qualifying\s+)?(?:gross\s+|net\s+)?income|"
+            r"(?:qualifying|gross|net)\s+monthly\s+income|"
+            r"(?:qualifying|gross|net)\s+(?:income|profit|earnings))"
+            r"[^\n]*?" + _MONEY,
+            content,
+        )
+        if monthly_income is not None:
+            fields["monthly_income"] = f"${monthly_income:,.2f}"
+        ytd_earnings = _field(r"^(?:YTD (?:Gross )?Earnings|YTD Gross Pay):\s*(.+)$", content)
+        if ytd_earnings:
+            fields["ytd_earnings"] = ytd_earnings
+    elif doc_type == "BANK_STATEMENTS_2MO":
+        ending_balance = _field(r"^Ending Balance:\s*(.+)$", content)
+        if ending_balance:
+            fields["ending_balance"] = ending_balance
+        flagged_deposits = []
+        for line in content.splitlines():
+            amount = _number(_MONEY, line)
+            if amount is not None and amount > 4_000 and re.search(
+                r"deposit|zelle|transfer|venmo|cash app", line, re.IGNORECASE
+            ):
+                flagged_deposits.append(line.strip())
+        fields["flagged_deposits_over_4000"] = flagged_deposits
+    elif doc_type == "CREDIT_REPORT":
+        score = _field(r"^(?:FICO(?: Score)?|Credit Score):\s*(\d{3})\b", content)
+        liabilities = _field(
+            r"^(?:Other Monthly Debts|Monthly Liabilities|Recurring Debts):\s*(.+)$",
+            content,
+        )
+        if score:
+            fields["fico_score"] = score
+        if liabilities:
+            fields["total_monthly_liabilities"] = liabilities
+    elif doc_type == "VA_COE_DD214":
+        entitlement = _field(r"^(?:Entitlement Status|COE Status):\s*(.+)$", content)
+        fee_exempt = _field(r"^Funding Fee Exempt:\s*(.+)$", content)
+        if entitlement:
+            fields["entitlement_status"] = entitlement
+        if fee_exempt:
+            fields["funding_fee_exempt"] = fee_exempt
+    elif doc_type == "FHA_EARNEST_GIFT":
+        gift_amount = _field(r"^(?:Gift Funds|Gift Amount):\s*(.+)$", content)
+        donor = _field(r"^Donor Name:\s*(.+)$", content)
+        if gift_amount:
+            fields["gift_amount"] = gift_amount
+        if donor:
+            fields["donor_name"] = donor
+    return fields
+
+
+def validate_single_document(
+    filename: str,
+    content: str,
+    expected_doc_type: str | None = None,
+    loan_product: str = "CONVENTIONAL",
+    income_type: str = "W2_SALARIED",
+) -> dict[str, Any]:
+    """Classify and summarize one uploaded document without running the full pipeline."""
+    if not content or len(content.strip()) < 30:
+        return {
+            "is_valid": False,
+            "detected_doc_type": None,
+            "matches_expected": False,
+            "validation_summary": "Document appears empty or unreadable.",
+            "key_fields": {},
+            "warnings": ["Document appears empty or unreadable."],
+        }
+
+    detected_doc_type = _detect_document_type(filename, content)
+    matches_expected = (
+        expected_doc_type is None or detected_doc_type == expected_doc_type
+    )
+    warnings: list[str] = []
+    if detected_doc_type is None:
+        warnings.append("Could not identify a supported mortgage document type.")
+        summary = "Document type could not be identified."
+    else:
+        key_fields = _document_key_fields(detected_doc_type, content)
+        borrower = key_fields.get("borrower_name")
+        summary_parts = [f"Detected {detected_doc_type.replace('_', ' ').title()}"]
+        if borrower:
+            summary_parts.append(f"for {borrower}")
+        if detected_doc_type == "PAYSTUBS_30D" and key_fields.get("monthly_income"):
+            summary_parts.append(f"({key_fields['monthly_income']}/mo gross)")
+        summary = " ".join(summary_parts) + "."
+        if not matches_expected:
+            warnings.append(
+                f"Expected {expected_doc_type.replace('_', ' ') if expected_doc_type else 'a different document type'}; "
+                f"detected {detected_doc_type.replace('_', ' ')}."
+            )
+
+    if detected_doc_type is None:
+        key_fields = {}
+    return {
+        "is_valid": detected_doc_type is not None,
+        "detected_doc_type": detected_doc_type,
+        "matches_expected": matches_expected,
+        "validation_summary": summary,
+        "key_fields": key_fields,
+        "warnings": warnings,
+        "loan_product": loan_product,
+        "income_type": income_type,
+    }
 
 
 def _number(pattern: str, text: str) -> float | None:
@@ -54,11 +190,15 @@ def parse_attached_documents(
         if document.get("doc_type")
     }
 
-    income = _number(r"(?:monthly|gross|monthly gross)[^\n]*" + _MONEY, combined)
-    housing = _number(r"(?:PITI|proposed housing payment|housing payment)[^\n]*" + _MONEY, combined)
-    debts = _number(r"(?:other monthly debts|monthly liabilities|recurring debts)[^\n]*" + _MONEY, combined)
-    loan_amount = _number(r"(?:loan amount)[^\n]*" + _MONEY, combined)
-    property_value = _number(r"(?:property value|appraised value|purchase price)[^\n]*" + _MONEY, combined)
+    income = _number(
+        r"(?:^|\n)\s*(?:monthly\s+(?:(?:gross|net)\s+)?(?:qualifying\s+)?income|"
+        r"(?:gross|net)\s+monthly\s+income|qualifying\s+income)[^\n]*?" + _MONEY,
+        combined,
+    )
+    housing = _number(r"(?:PITI|proposed housing payment|housing payment)[^\n]*?" + _MONEY, combined)
+    debts = _number(r"(?:other monthly debts|monthly liabilities|recurring debts)[^\n]*?" + _MONEY, combined)
+    loan_amount = _number(r"(?:loan amount)[^\n]*?" + _MONEY, combined)
+    property_value = _number(r"(?:property value|appraised value|purchase price)[^\n]*?" + _MONEY, combined)
     credit_score = _number(r"(?:FICO(?: score)?|credit score)[^\n]*(\d{3})", combined)
     reserves = _number(r"(?:liquid reserves|reserves)[^\n]*(?:of\s*)?(\d+(?:\.\d+)?)\s*(?:months)?", combined)
 
@@ -86,14 +226,19 @@ def parse_attached_documents(
     )
 
     deposit_matches = re.finditer(
-        r"(?P<amount>\$?[0-9][0-9,]*(?:\.[0-9]{2})?)[^\n]*(?:Zelle|transfer|deposit)[^\n]*(?:memo|description)?[^\n]*",
+        rf"(?:(?P<amount_before>{_MONEY_WITH_CENTS})[^\n]*"
+        r"(?:Zelle|transfer|deposit)|(?:Zelle|transfer|deposit)[^\n]*?"
+        rf"(?P<amount_after>{_MONEY_WITH_CENTS}))[^\n]*",
         combined,
         re.IGNORECASE,
     )
     deposits: list[DepositItem] = []
     citation_fields: list[dict[str, Any]] = []
     for match in deposit_matches:
-        raw_amount = match.group("amount").replace("$", "").replace(",", "")
+        raw_amount = match.group("amount_before") or match.group("amount_after")
+        if raw_amount is None:
+            continue
+        raw_amount = raw_amount.replace("$", "").replace(",", "")
         try:
             amount = float(raw_amount)
         except ValueError:

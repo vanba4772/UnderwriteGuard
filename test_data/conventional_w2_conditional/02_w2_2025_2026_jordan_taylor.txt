@@ -1,0 +1,17 @@
+ClearToClose Guard synthetic borrower record - demonstration only
+Document Type: W-2 Forms (Two-Year History)
+Borrower Name: Jordan Taylor
+Employer: Northstar Medical Systems, Inc.
+Tax Year: 2025
+Wages, Tips, Other Compensation: $100,800.00
+Federal Income Tax Withheld: $12,096.00
+Social Security Wages: $100,800.00
+Tax Year: 2026
+Wages, Tips, Other Compensation: $102,000.00
+Federal Income Tax Withheld: $12,240.00
+Social Security Wages: $102,000.00
+Year-to-Date Gross Earnings: $51,000.00 through November 15, 2026
+Monthly Qualifying Income: $8,500.00
+Employment Verification: Active full-time employment
+Property Purchase Price: $475,000.00
+Requested Loan Amount: $380,000.00

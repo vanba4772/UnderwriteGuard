@@ -1,0 +1,13 @@
+ClearToClose Guard synthetic borrower record - demonstration only
+Document Type: Tri-Merge Credit Report Summary
+Borrower Name: Marcus Vance
+Report Date: November 28, 2026
+FICO Score: 760
+Proposed Housing Payment (PITI): $2,650.00
+Other Monthly Debts: $580.00
+Auto loan ending 5268: balance $12,000.00, monthly payment $380.00
+Revolving accounts: total monthly payment $200.00
+Total Monthly Liabilities: $580.00
+Property Purchase Price: $475,000.00
+Requested Loan Amount: $475,000.00
+VA requested financing: 100 percent loan-to-value, zero down payment

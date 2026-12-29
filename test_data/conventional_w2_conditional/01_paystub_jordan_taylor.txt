@@ -1,0 +1,17 @@
+ClearToClose Guard synthetic borrower record - demonstration only
+Document Type: Recent Paystub (30 Days)
+Borrower Name: Jordan Taylor
+Employer: Northstar Medical Systems, Inc.
+Employer Address: 4100 Westlake Avenue, Seattle, WA 98109
+Pay Period: November 1, 2026 through November 15, 2026
+Pay Date: November 20, 2026
+Pay Frequency: Semi-Monthly
+Gross Pay This Period: $4,250.00
+Year-to-Date Gross Earnings: $51,000.00
+Federal Tax Withheld YTD: $6,120.00
+Social Security Withheld YTD: $3,162.00
+Medicare Withheld YTD: $739.50
+Monthly Gross Income: $8,500.00
+Employment Status: Full-time, active
+Property Purchase Price: $475,000.00
+Requested Loan Amount: $380,000.00
