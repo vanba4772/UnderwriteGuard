@@ -1,0 +1,16 @@
+{
+  "name": "ClearToCloseGuard",
+  "version": 2,
+  "managedBy": "CDK",
+  "runtimes": [
+    {
+      "name": "agent",
+      "build": "CodeZip",
+      "modelProvider": "Bedrock",
+      "entrypoint": "agent.py",
+      "codeLocation": ".",
+      "runtimeVersion": "PYTHON_3_14",
+      "protocol": "HTTP"
+    }
+  ]
+}
